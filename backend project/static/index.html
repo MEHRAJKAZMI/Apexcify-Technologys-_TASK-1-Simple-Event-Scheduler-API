@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Desk</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Planner</p>
+        <h1>Event Desk</h1>
+        <p class="hero-copy">
+          Manage upcoming plans with a small Flask backend and a frontend that can
+          create, update, filter, and remove events.
+        </p>
+      </section>
+
+      <section class="stats" aria-label="Event summary">
+        <article class="stat-card">
+          <span class="stat-label">Total events</span>
+          <strong id="total-events">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Upcoming</span>
+          <strong id="upcoming-events">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Next event</span>
+          <strong id="next-event">Nothing scheduled</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Editor</p>
+            <h2 id="form-title">Add a new event</h2>
+          </div>
+
+          <form id="event-form" class="event-form">
+            <label for="title">Title</label>
+            <input id="title" name="title" maxlength="120" required />
+
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required />
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="5"></textarea>
+
+            <div id="status" class="status hidden" aria-live="polite"></div>
+
+            <div class="form-actions">
+              <button id="submit-btn" class="primary-button" type="submit">Add event</button>
+              <button id="cancel-btn" class="ghost-button hidden" type="button">Cancel edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Schedule</p>
+            <h2>Your events</h2>
+          </div>
+
+          <div class="controls">
+            <label class="control-field" for="search">
+              <span>Search</span>
+              <input id="search" type="search" placeholder="Find by title or description" />
+            </label>
+
+            <label class="control-field" for="filter">
+              <span>Status</span>
+              <select id="filter">
+                <option value="all">All</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="today">Today</option>
+                <option value="past">Past</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="events-list" class="events-list" aria-live="polite">
+            <div class="empty-state">
+              <h3>Loading events</h3>
+              <p>The scheduler is preparing your timeline.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
